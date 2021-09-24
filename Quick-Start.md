@@ -49,3 +49,8 @@
 <br>client_id=[CLIENTID]&
 <br>grant_type=authorization_code'
     * This should respond with an access_token and your id_token
+
+# Getting Started Locally
+
+You can do all of the above steps locally, replacing qa.ueauth.io with localhost:3000, once you have setup the project:
+https://github.com/UnitedEffects/ueauth/wiki/Developer-Info#running-the-service
