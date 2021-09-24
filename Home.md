@@ -15,6 +15,9 @@ In addition to providing the ability for users to login using OIDC, UEAuth combi
 ## Demo
 https://qa.ueauth.io
 
+## API Documentation
+https://qa.ueauth.io/api
+
 ## Project Page
 https://ueauth.io
 
