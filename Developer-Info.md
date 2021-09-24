@@ -1,3 +1,6 @@
+# Full API Documentation
+https://qa.ueauth.io/api
+
 # The Root Account
 
 The root group is the super admin for the entire service. Any account in the root group has super admin access to all other accounts. This should only be limited to a small number of service and infrastructure admins. The root group is locked, see below.
