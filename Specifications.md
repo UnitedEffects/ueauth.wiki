@@ -4,7 +4,11 @@ We will eventually include a detailed overview of the OIDC specification as it a
 
 If you need help or have questions, please feel free to create an issue (recommended), message us, or send an email to [United Effects](mailto:team@unitedeffects.com)
 
-### Code Authorization Flow Example - Run Locally
+## API Documentation
+
+Our entire API is meticulously documented and can be reviewed here: https://qa.ueauth.io/api
+
+## Code Authorization Flow Example - Run Locally
 
 While UE Auth allows you to create any clients you wish to enable authentication against any application you wish, the UEAuth API itself expects tokens which indicate an audience, typically jwts. The below is an example of the Code Authorization flow process which will result in a jwt token with audience defined.
 
