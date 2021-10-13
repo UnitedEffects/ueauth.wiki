@@ -38,7 +38,6 @@ If you wish to disable notifications, you can simply send "enabled": false, to t
 Now Auth Group owners can enable their own notifications. If they do so, this will result in a POST http request to the notifications url specified in your enabling request for the following interactions (notification types):
 
 * **general** - Optional: Will work without successful notification depending on config and store the notification for 30 days
-* **invite** - Optional: Will work without successful notification depending on config and store the notification for 30 days
 * **forgotPassword** - Plugin Required and must succeed
 * **verify** - Plugin Required and must succeed
 * **passwordless** - Plugin Required and must succeed
@@ -90,7 +89,7 @@ The body of the POST will be as follows - shown in JSON schema:
         "type": {
           "type": "string",
           "description": "kind of request this is",
-          "enum": ["invite", "forgotPassword", "passwordless"]
+          "enum": ["general", "forgotPassword", "verify", "passwordless"]
         },
         "formats": {
           "type": "array",
