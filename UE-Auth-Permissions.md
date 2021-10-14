@@ -16,7 +16,7 @@ Permissions are a simple coupling of a “target” to an “action” with or w
 
 In the above example, if the ownership flag was false, the coding would simply be “users::update”.
 
-Any UI presenting permissions to the user is encouraged to utilize the description fields to clearly articulate what each permission does and make them easy to work with, that said, this documentation is specific to the backend and will discuss the concepts from a REST API perspective. 
+Any UI presenting permissions to the user is encouraged to utilize the description fields to clearly articulate what each permission does and make them easy to work with. That said, this documentation is specific to the backend and will discuss the concepts from a REST API perspective. 
 
 For UE Auth specifically, a number of targets and actions have been defined. Please note that this approach in no way defines how you might define targets and actions for a different product for which UE Auth is managing access.
 
