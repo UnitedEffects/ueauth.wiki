@@ -9,7 +9,7 @@ Permissions are a simple coupling of a “target” to an “action” with or w
     "createdBy": "string",
     "target": "users",
     "action": "update",
-    "ownershipRequired": false,
+    "ownershipRequired": true,
     "description": "string"
   }
 ```
