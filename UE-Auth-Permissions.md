@@ -7,7 +7,7 @@ Permissions are a simple coupling of a “target” to an “action” with or w
     "product": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "createdAt": "2021-10-14T20:47:32.706Z",
     "createdBy": "string",
-    "target": "user",
+    "target": "users",
     "action": "update",
     "ownershipRequired": false,
     "description": "string"
