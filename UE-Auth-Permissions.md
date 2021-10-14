@@ -8,7 +8,7 @@ Permissions are a simple coupling of a “target” to an “action” with or w
     "createdAt": "2021-10-14T20:47:32.706Z",
     "createdBy": "string",
     "target": "user",
-    "action": "write",
+    "action": "update",
     "ownershipRequired": false,
     "description": "string"
   }
