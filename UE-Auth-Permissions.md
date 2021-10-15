@@ -111,5 +111,30 @@ When Jane can now obtain tokens to UE Auth to manage her Organization’s users,
 
 Periodically, the core permissions for these products will change. A version file in the repo hard codes the current version. If the existing data does not match the current version, an update will be required but not auto initiated. Instead, each AuthGroup can check for and initiate the update on their own individually using the REST API. You’ll find these endpoints under the “General Functional” section of the API documentation.
 
+## Permissions in Tokens as Claims
+
+When a user is provided access and assigned permissions through a role, those permissions can be requested to come along with the token issued to the user. To request any access specific data with the token, use the following scopes:
+
+* access - all organizations, domains, products, roles and permissions attributed to the user
+* access:group - only the group information associated to the user, membership and/or ownership
+* access:organizations - only the organizations attributed to the user
+* access:domains - only the domains associated to the user
+* access:products - only the products associated to the user
+* access:roles - only the roles associated to the user
+* access:permissions - only the permissions associated to the user
+
+In a token, the above scopes determine which of the below corresponding claims are populated:
+
+* x-access-group
+* x-access-organizations
+* x-access-domains
+* x-access-products
+* x-access-roles
+* x-access-permissions
+
+Where the "access" scope alone will return all of those claims.
+
+If the total data representing a user's access exceeds a limit set in the configuration (ACCESS_OBJECT_SIZE_LIMIT), currently defaulted to 4KB in the code and set to 8KB in the demo environment, the data is not populated and instead a new claim called "x-access-url" is added to the token with a URL link to the API to query the permissions. The token itself will allow that request.
+
 See full API documentation here: https://qa.ueauth.io/api
 
