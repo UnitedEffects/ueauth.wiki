@@ -99,12 +99,12 @@ The purpose of the Organization Admin Portal and associated OrganizationAdmin ro
 
 For example, if Sage Industries brings on a customer called Acme Rockets, the Sage Industries AuthGroup Portal Admin would take the following steps:
 
-* Create an Organization of type Customer called Acme Rockets
+1. Create an Organization of type Customer called Acme Rockets
   * This will auto create a domain under Acme Rockets called “Acme Rockets – Administrative Domain”
-* Associate the Organization Admin Portal product to Acme Rockets
+2. Associate the Organization Admin Portal product to Acme Rockets
   * This will auto associate the product to the Administrative Domain as well
-* Create an organization user with a unique email address – jane@acmerockets.com
-* Apply the Administrative Domain and the Organization Admin Portal OrganizationAdmin Role to jane@acmerockets.com
+3. Create an organization user with a unique email address – jane@acmerockets.com
+4. Apply the Administrative Domain and the Organization Admin Portal OrganizationAdmin Role to jane@acmerockets.com
 
 When Jane can now obtain tokens to UE Auth to manage her Organization’s users, but will not have access to anything other than those resources associated to her Organization. 
 
