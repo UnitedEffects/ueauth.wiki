@@ -26,6 +26,10 @@ For all established targets, 4 possible actions have been defined: **read, updat
 
 For the purposes of UE Auth, these actions correspond with REST methods (GET, PUT/PATCH, POST, DELETE) to determine access to the API and then may be used further downstream in a request for additional data access controls.
 
+*NOTE REGARDING ROOT AUTHGROUP*
+
+The Root AuthGroup is the first AuthGroup created by the owner of the UE Auth service itself. For all SaaS implementations of UE Auth, the owner of the service and the Root AuthGroup is United Effects LLC. The Root AuthGroup has special privileges which extend beyond the normal AuthGroup permissions defined below. If you are setting up your own instance of this service, you will be the owner of your UE Auth Root AuthGroup. **[reference: developer info](https://github.com/UnitedEffects/ueauth/wiki/Developer-Info#the-root-account)**
+
 ## UE Auth Targets and Actions
 
 The following chart explains each target and how the ownership flag effects the permission. To see explicitly which endpoint is covered by which target, you can simply view the code in routes here: 
@@ -57,9 +61,13 @@ The m.access() middleware function explicitly defines a target to couple to the 
 | roles                          | create, update, read, delete | All CRUD operations for roles either solely in the context of the product, or “custom roles” in the context of both the product and an organization. Custom roles have their own API endpoints.                                                                                                                                                                                         | You are limited to custom role endpoints that reference an organization and you must belong to the organization referenced. |
 | permissions                    | create, read, delete         | Permissions can be created, read or deleted. No updates are allowed. The “Permissions” permission allows you to manage them within the context of a product.                                                                                                                                                                                                                            | You must be associated to the product these permissions are from by belonging to a domain that has the product associated.  |
 
+## Root Only Targets
+
+In addition to the above, there is a target called "Plugins" with available actions "Create, Read". Permissions for this target are not included in the product definition created for an authGroup and access is limited to those users in the Root AuthGroup (created when the service is first initialized). This is also true of the permission "group::create" when "OPEN_GROUP_REG" is false.
+
 ## Auto Generated Roles and Permissions
 
-Every time you create an AuthGroup, two products are auto generated and associated to that AuthGroup. As an example, lets assume we create an AuthGroup called “Sage Industries”. The two products are:
+Every time you create an AuthGroup, two products are auto generated and associated to that AuthGroup. As an example, let's assume we create an AuthGroup called “Sage Industries”. The two products are:
 
 * Sage Industries – AuthGroup Admin Portal
 * Sage Industries – Organization Admin Portal
