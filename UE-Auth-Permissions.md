@@ -26,9 +26,9 @@ For all established targets, 4 possible actions have been defined: **read, updat
 
 For the purposes of UE Auth, these actions correspond with REST methods (GET, PUT/PATCH, POST, DELETE) to determine access to the API and then may be used further downstream in a request for additional data access controls.
 
-*NOTE REGARDING ROOT AUTHGROUP*
+**NOTE REGARDING ROOT AUTHGROUP**
 
-The Root AuthGroup is the first AuthGroup created by the owner of the UE Auth service itself. For all SaaS implementations of UE Auth, the owner of the service and the Root AuthGroup is United Effects LLC. The Root AuthGroup has special privileges which extend beyond the normal AuthGroup permissions defined below. If you are setting up your own instance of this service, you will be the owner of your UE Auth Root AuthGroup. **[reference: developer info](https://github.com/UnitedEffects/ueauth/wiki/Developer-Info#the-root-account)**
+The Root AuthGroup is the first AuthGroup created by the owner of the UE Auth service itself. For all SaaS implementations of UE Auth, the owner of the service and the Root AuthGroup is United Effects LLC. The Root AuthGroup has special privileges which extend beyond the normal AuthGroup permissions defined below. If you are setting up your own instance of this service, you will be the owner of your UE Auth Root AuthGroup. *[reference: developer info](https://github.com/UnitedEffects/ueauth/wiki/Developer-Info#the-root-account)*
 
 ## UE Auth Targets and Actions
 
