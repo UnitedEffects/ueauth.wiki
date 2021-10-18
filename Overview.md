@@ -40,10 +40,11 @@ A detailed overview of how permissions and roles manage access to the diagramed 
 # Next Steps
 
 * [Getting Started](https://github.com/UnitedEffects/ueauth/wiki/Getting-Started)
+* [Local Setup](https://github.com/UnitedEffects/ueauth/wiki/Local-Setup)
 * [Specifications](https://github.com/UnitedEffects/ueauth/wiki/Specifications)
-* [System Configuration]()
+* System Configuration - Coming Soon
 * [AuthGroup Configuration](https://github.com/UnitedEffects/ueauth/wiki/AuthGroup-Configuration)
-* [Notification Plugin]()
-* [FAQ & Tips]()
+* [Notification Plugin](https://github.com/UnitedEffects/ueauth/wiki/Notification-Plugin)
+* [FAQ & Tips](https://github.com/UnitedEffects/ueauth/wiki/FAQ-and-Tips)
 
 Copyright (c) 2021 [United Effects LLC](https://unitedeffects.com), all rights reserved.
