@@ -59,3 +59,5 @@ In order to run this code locally, you will need to follow the [Local Setup]() i
 # AuthGroup Setup
 
 Once you are able to obtain a token, you can begin configuring your AuthGroup to operate as needed. You can review the features available in the [AuthGroup Config]() pages.
+
+Copyright (c) 2021 [United Effects LLC](https://unitedeffects.com), all rights reserved.
