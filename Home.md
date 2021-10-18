@@ -1,1 +1,7 @@
-Welcome to the ueauth wiki!
+[UEAuth](https://ueauth.io) is a multi-tenant OIDC Provider, User Management, B2B Product Access, and Roles/Permissions Management system intended to create a single hybrid solution to serve as Identity and Access for both self-registered B2C Apps and Enterprise B2B Solutions. The feature set combines similar functionality you find in Commercial SaaS providers for Identity Management and provides the missing pieces enterprises typically have to develop on their own in a single package.
+
+The Multi-tenant OIDC component of UEAuth is built on top of [NODE OIDC PROVIDER](https://github.com/panva/node-oidc-provider), which is the only [openid.net](https://openid.net/developers/certified/) certified javascript library currently listed. Multi-tenancy in this context means each tenant is an "AuthGroup" and all artifacts such as accounts (users) and clients are unique and locked to the AuthGroup.
+
+Start Here: [Overview](https://github.com/UnitedEffects/ueauth/wiki/UE-Auth-by-United-Effects-LLC)
+
+Copyright (c) 2021 [United Effects LLC](https://unitedeffects.com), all rights reserved.
