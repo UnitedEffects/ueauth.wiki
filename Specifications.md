@@ -1,3 +1,15 @@
+## Contents
+
+* [UE Auth](https://github.com/UnitedEffects/ueauth/wiki)
+* [Overview](https://github.com/UnitedEffects/ueauth/wiki/Overview)
+* [Getting Started](https://github.com/UnitedEffects/ueauth/wiki/Getting-Started)
+* [Local Setup](https://github.com/UnitedEffects/ueauth/wiki/Local-Setup)
+* [Specifications](https://github.com/UnitedEffects/ueauth/wiki/Specifications)
+* System Configuration - Coming Soon
+* [AuthGroup Configuration](https://github.com/UnitedEffects/ueauth/wiki/AuthGroup-Configuration)
+* [Notification Plugin](https://github.com/UnitedEffects/ueauth/wiki/Notification-Plugin)
+* [FAQ & Tips](https://github.com/UnitedEffects/ueauth/wiki/FAQ-and-Tips)
+
 # OIDC Specification
 
 We will eventually include a detailed overview of the OIDC specification as it applies to our implementation; however, there are a number of available documented overviews which apply and can be used in the interim. The core OIDC provider library we are using is actually an open source project which has done a good job of documenting the specifics of the OIDC implementation coded there. We have abstracted most of this functionality into our AuthGroup configuration via REST; however, if you are interested you can review [here](https://github.com/panva/node-oidc-provider/blob/main/docs/README.md). Additionally, the OIDC specification itself, including links and common client interface approaches can be found here: https://openid.net/developers/specs/
