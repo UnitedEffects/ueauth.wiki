@@ -48,7 +48,7 @@ A detailed overview of how permissions and roles manage access to the diagramed 
 * [Getting Started](https://github.com/UnitedEffects/ueauth/wiki/Getting-Started)
 * [Specifications](https://github.com/UnitedEffects/ueauth/wiki/Specifications)
 * [System Configuration]()
-* [AuthGroup Configuration]()
+* [AuthGroup Configuration](https://github.com/UnitedEffects/ueauth/wiki/AuthGroup-Configuration)
 * [Notification Plugin]()
 * [FAQ & Tips]()
 
