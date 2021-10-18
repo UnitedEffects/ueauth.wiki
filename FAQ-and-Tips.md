@@ -83,7 +83,7 @@ Users whom you associate to your organization will not have access until the acc
 
 ## How do I query all users in a specific domain?
 
-Use this endpoint (same as all users in an org) and filter using oData with $filter eq 'your-domain-uuid': https://qa.ueauth.io/swagger#/Organization%20Users/getAccountsByOrg
+Use this endpoint (same as all users in an org) and filter using oData with $filter = domains eq 'your-domain-uuid': https://qa.ueauth.io/swagger#/Organization%20Users/getAccountsByOrg
 * GET /api/{group}/organization/{org}/accounts?$filter=domains eq 'your-domain-uuid'
 
 ## How do I query all the domains in an organization?
