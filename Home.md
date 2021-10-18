@@ -2,7 +2,7 @@
 
 The Multi-tenant OIDC component of UEAuth is built on top of [NODE OIDC PROVIDER](https://github.com/panva/node-oidc-provider), which is the only [openid.net](https://openid.net/developers/certified/) certified javascript library currently listed. Multi-tenancy in this context means each tenant is an "AuthGroup" and all artifacts such as accounts (users) and clients are unique and locked to the AuthGroup.
 
-* [Overview](https://github.com/UnitedEffects/ueauth/wiki/UE-Auth-by-United-Effects-LLC)
+* [Overview](https://github.com/UnitedEffects/ueauth/wiki/Overview)
 * [Getting Started](https://github.com/UnitedEffects/ueauth/wiki/Getting-Started)
 * [Local Setup](https://github.com/UnitedEffects/ueauth/wiki/Local-Setup)
 * [Specifications](https://github.com/UnitedEffects/ueauth/wiki/Specifications)
