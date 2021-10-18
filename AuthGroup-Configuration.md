@@ -66,3 +66,5 @@ If you choose to lock your group upon creation, it means that users cannot self-
 
 ### NOTE
 **As a time savings step, users can be created without having to define passwords for them using the generatePassword=true property on the Account create API.**
+
+Copyright (c) 2021 [United Effects LLC](https://unitedeffects.com), all rights reserved.
