@@ -1,3 +1,15 @@
+## Contents
+
+* [UE Auth](https://github.com/UnitedEffects/ueauth/wiki)
+* [Overview](https://github.com/UnitedEffects/ueauth/wiki/Overview)
+* [Getting Started](https://github.com/UnitedEffects/ueauth/wiki/Getting-Started)
+* [Local Setup](https://github.com/UnitedEffects/ueauth/wiki/Local-Setup)
+* [Specifications](https://github.com/UnitedEffects/ueauth/wiki/Specifications)
+* System Configuration - Coming Soon
+* [AuthGroup Configuration](https://github.com/UnitedEffects/ueauth/wiki/AuthGroup-Configuration)
+* [Notification Plugin](https://github.com/UnitedEffects/ueauth/wiki/Notification-Plugin)
+* [FAQ & Tips](https://github.com/UnitedEffects/ueauth/wiki/FAQ-and-Tips)
+
 UE Auth is an identity and access management system which includes the ability to manage permissions. As such, UE Auth uses its own features to manage access to itself.
 
 Permissions are a simple coupling of a “target” to an “action” with or without resource ownership. Targets and actions can be anything required for the product in question. Permissions are stored internally to UE Auth as an object but often utilized as an encoded magic string to reduce the amount of information being transferred.  As an example, the below object would be coded as “users::update:own”.
@@ -144,3 +156,4 @@ If the total data representing a user's access exceeds a limit set in the config
 
 See full API documentation here: https://qa.ueauth.io/api
 
+Copyright (c) 2021 [United Effects LLC](https://unitedeffects.com), all rights reserved.
