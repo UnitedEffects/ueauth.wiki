@@ -37,7 +37,7 @@
 
 # Object Relationships
 
-![Object Relationships Diagram](https://unitedeffects.com/docs/object-relationships.jpeg)
+![Object Relationship Diagram](https://unitedeffects.com/docs/object-relationships.jpeg)
 
 ## Example
 
