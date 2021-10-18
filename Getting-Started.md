@@ -45,8 +45,7 @@ In order to run this code locally, you will need to follow the [Local Setup]() i
     * Notice also that we are requesting both id_token scopes and access_token scopes
     * You follow this with a token request, presented as a curl statement here...
 
-* **TOKEN REQUEST**
-    * curl -X 'POST' \
+* **TOKEN REQUEST** - curl -X 'POST' \
 'https://qa.ueauth.io/url_safe_name/token' \
 -H 'accept: application/json' \
 -H 'Content-Type: application/x-www-form-urlencoded' \
