@@ -1,3 +1,15 @@
+## Contents
+
+* [UE Auth](https://github.com/UnitedEffects/ueauth/wiki)
+* [Overview](https://github.com/UnitedEffects/ueauth/wiki/Overview)
+* [Getting Started](https://github.com/UnitedEffects/ueauth/wiki/Getting-Started)
+* [Local Setup](https://github.com/UnitedEffects/ueauth/wiki/Local-Setup)
+* [Specifications](https://github.com/UnitedEffects/ueauth/wiki/Specifications)
+* System Configuration - Coming Soon
+* [AuthGroup Configuration](https://github.com/UnitedEffects/ueauth/wiki/AuthGroup-Configuration)
+* [Notification Plugin](https://github.com/UnitedEffects/ueauth/wiki/Notification-Plugin)
+* [FAQ & Tips](https://github.com/UnitedEffects/ueauth/wiki/FAQ-and-Tips)
+
 # Overview of Concepts
 
 * **AuthGroup** - An AuthGroup is a pool of uniquely identified users. AuthGroups can be private, requiring admins to add users, or public, allowing users to simply self-register. It is also possible to make the AuthGroup public but add further restrictions at an Organization, Domain or Product level. AuthGroups allow configuration of the OIDC authorization solution which users employ for login. Current logins supported include all standard OIDC flows and Magic Links built on OIDC. In the future we will support SAML and MFA. Email based interaction are provided through a notification plugin interface.
