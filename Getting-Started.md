@@ -1,6 +1,6 @@
 # Getting Started Locally
 
-In order to run this code locally, you will need to follow the [Local Setup]() instructions. Do that first and then come back to this page. In all of the instructions below, replace qa.ueauth.io with localhost:3000 and it will operate exactly the same.
+In order to run this code locally, you will need to follow the [Local Setup](https://github.com/UnitedEffects/ueauth/wiki/Local-Setup) instructions. Do that first and then come back to this page. In all of the instructions below, replace qa.ueauth.io with localhost:3000 and it will operate exactly the same.
 
 # Manual Quick Start with the Demo
 
@@ -58,6 +58,6 @@ In order to run this code locally, you will need to follow the [Local Setup]() i
 
 # AuthGroup Setup
 
-Once you are able to obtain a token, you can begin configuring your AuthGroup to operate as needed. You can review the features available in the [AuthGroup Config]() pages.
+Once you are able to obtain a token, you can begin configuring your AuthGroup to operate as needed. You can review the features available in the [AuthGroup Config](https://github.com/UnitedEffects/ueauth/wiki/AuthGroup-Configuration) pages.
 
 Copyright (c) 2021 [United Effects LLC](https://unitedeffects.com), all rights reserved.
