@@ -45,6 +45,8 @@ In order to run this code locally, you will need to follow the [Local Setup](htt
 
 ## ACCESS TOKEN EXAMPLE - Code Authorization
 
+### Config.UI_PKCE_REQUIRED SET TO FALSE
+
 * **LOGIN REQUEST** - https://qa.ueauth.io/url_safe_name/auth?
   <br>response_type=code id_token&
   <br>client_id=[CLIENTID]&
@@ -62,6 +64,35 @@ In order to run this code locally, you will need to follow the [Local Setup](htt
 -H 'accept: application/json' \
 -H 'Content-Type: application/x-www-form-urlencoded' \
 -d 'client_secret=[CLIENTSECRET]&
+<br>redirect_uri=https://qa.ueauth.io &
+<br>code=[CODERECIEVED]&
+<br>client_id=[CLIENTID]&
+<br>grant_type=authorization_code'
+    * This should respond with an access_token and your id_token
+
+### Config.UI_PKCE_REQUIRED SET TO TRUE
+
+* NOTE: When this configuration is true, default clients of an AuthGroup are created with "token_endpoint_auth_method" = "none"
+* Generate a CODE_VERIFIER and CODE_CHALLENGE using the testing tool located in this repository at ./test/tool/codeChallenge.js
+* **LOGIN REQUEST** - https://qa.ueauth.io/url_safe_name/auth?
+  <br>response_type=code id_token&
+  <br>client_id=[CLIENTID]&
+  <br>code_challenge=[CODE_CHALLENGE]&
+  <br>code_challenge_method=s256&
+  <br>redirect_uri=https://qa.ueauth.io&
+  <br>resource=https://qa.ueauth.io/url_safe_name&
+  <br>scope=openid core:read access email username&
+  <br>nonce=123&
+  <br>state=123
+    * This should allow you to login with a username and password and then redirect to provide a code and id_token in the query parameter of the browser url
+    * Notice also that we are requesting both id_token scopes and access_token scopes
+    * You follow this with a token request, presented as a curl statement here...
+
+* **TOKEN REQUEST** - curl -X 'POST' \
+'https://qa.ueauth.io/url_safe_name/token' \
+-H 'accept: application/json' \
+-H 'Content-Type: application/x-www-form-urlencoded' \
+-d 'code_verifier=[CODE_VERIFIER]&
 <br>redirect_uri=https://qa.ueauth.io &
 <br>code=[CODERECIEVED]&
 <br>client_id=[CLIENTID]&
