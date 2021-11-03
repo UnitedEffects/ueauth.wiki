@@ -8,6 +8,7 @@
 * [System Configuration](https://github.com/UnitedEffects/ueauth/wiki/System-Configuration)
 * [AuthGroup Configuration](https://github.com/UnitedEffects/ueauth/wiki/AuthGroup-Configuration)
 * [Notification Plugin](https://github.com/UnitedEffects/ueauth/wiki/Notification-Plugin)
+* [Permissions & Access Claims](https://github.com/UnitedEffects/ueauth/wiki/UE-Auth-Permissions)
 * [FAQ & Tips](https://github.com/UnitedEffects/ueauth/wiki/FAQ-and-Tips)
 
 UE Auth is an identity and access management system which includes the ability to manage permissions. As such, UE Auth uses its own features to manage access to itself.
