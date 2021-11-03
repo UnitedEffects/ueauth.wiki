@@ -9,6 +9,7 @@ The Multi-tenant OIDC component of UEAuth is built on top of [NODE OIDC PROVIDER
 * [System Configuration](https://github.com/UnitedEffects/ueauth/wiki/System-Configuration)
 * [AuthGroup Configuration](https://github.com/UnitedEffects/ueauth/wiki/AuthGroup-Configuration)
 * [Notification Plugin](https://github.com/UnitedEffects/ueauth/wiki/Notification-Plugin)
+* [Permissions in Tokens](https://github.com/UnitedEffects/ueauth/wiki/UE-Auth-Permissions)
 * [FAQ & Tips](https://github.com/UnitedEffects/ueauth/wiki/FAQ-and-Tips)
 
 Copyright (c) 2021 [United Effects LLC](https://unitedeffects.com), all rights reserved.
