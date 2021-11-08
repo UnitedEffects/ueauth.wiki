@@ -140,16 +140,6 @@
 					"description": "when this is true, only pkce logins are possible",
 					"default": false
 				},
-				"customDomainUI": {
-					"type": "string",
-					"description": "custom domain information for the UI",
-					"format": "url"
-				},
-				"customDomainOIDC": {
-					"type": "string",
-					"description": "custom domain information for the OIDC provider service",
-					"format": "url"
-				},
 				"ui": {
 					"type": "object",
 					"properties": {
@@ -219,7 +209,17 @@
 			"type": "string",
 			"format": "url",
 			"description": "link to your company primary registration link, if one exists. This will be overrided by client registration links."
-		}
+		},
+		"aliasDnsUi": {
+			"type": "string",
+			"description": "an alias DNS domain (example.com) that the authgroup may claim. This simply provides a record and does not actually implement custom domain check and dns registration functionality.",
+			"format": "url"
+		},
+		"aliasDnsOIDC": {
+			"type": "string",
+			"description": "an alias DNS domain other than the aliasDnsUi (oidc.example.com) that the authgrup may claim for centralized UI interactions of the OIDC provider. This alias only applies to UI interactions and centralized screens, API calls will not work. This simply provides a record and does not actually implement custom domain check and dns registration functionality. NOT FULLY IMPLEMENTED YET.",
+			"format": "url"
+		},
 	},
 	"required": [
 		"name",
