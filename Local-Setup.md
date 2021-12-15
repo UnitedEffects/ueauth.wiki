@@ -53,7 +53,9 @@ If you wish to manually deploy UE Auth as a Lambda function, you can do so using
 
 * Ensure you have your .env correctly configured. Let's assume we want to deploy a QA instance which pertains to json file env.qa.json
 * Ensure that [Serverless](https://serverless.com/) is installed and configured to deploy to aws for your account
-* SLS_ENV=qa yarn deploy
+    * Note: serverless is installed as a dev dependency for the project, so you can also simply set your appropriate environment variables and use this install
+* yarn deploy --stage=qa
+    * Or set stage to any other .env supported environment such as 'dev' or 'production' 
 
 If you wish to deploy using Docker, there is a Dockerfile included in the repo. You'll just need to performa "docker build" and then push the image to your preferred registry.
 
