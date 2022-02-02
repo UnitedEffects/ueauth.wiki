@@ -89,11 +89,11 @@ Once enabled globally, Auth Groups can now enable MFA for themselves. If more th
 The MFA challenge configuration of the Auth Group can be found within the config property: authGroup.config.mfaChalleng. For an example of the full Auth Group object, you can look at the response object of the [GET /api/group/{id} endpoint here](https://qa.ueauth.io/api#tag/Auth-Groups/paths/~1api~1group~1{id}/get). Expand the config property and you should see mfaChallenge.
 
 
-```json
+```javascript
 {
-	...,
+	...restOfAuthGroup,
 	"config": {
-		...,
+		...restOfConfig,
 		"mfaChallenge": {
 			"enable": true,
 			"required": false,
@@ -227,7 +227,7 @@ In order to facilitate opt-in to MFA for a user through a different experience, 
 	"setupScreen":"https://uritoyoursetupscreenifthisishttpproxy.com",
 	"setupScreenButtonText":"Text to use for the setupScreen button",
 	"qrCode":"protocol://infortoencodeintoaqrcode - if using privakey or if your bind request returned a qrCode",
-	"warnings":[Array of warnings if something strange happened such as an inability to revoke previous devices]
+	"warnings":[{ "message": "Array of warnings if something strange happened such as an inability to revoke previous devices" }]
 }
 ```
 
