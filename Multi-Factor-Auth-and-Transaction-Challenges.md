@@ -28,7 +28,6 @@ This approach allows UE Auth to add additional provider options over time.
 * You have Root Auth Group access to enable global settings if those settings are not enabled already
 * If you do not have Root access but global settings are enabled, then you have admin permissions for your Auth Group to change those settings
 * The instructions provided here are specific to the API and assume all interaction is through http requests. If you are attempting to enable MFA in the commercial product [UE Core provided by United Effects](https://unitedeffects.com), this guide may be helpful but does not provide any details regarding that user experience. Please [contact United Effects directly](mailto:team@unitedeffects.com) for instructions. 
-* If you are using the Privakey provider option, you have registered with Privakey, created an App Space in their cloud solution representing your Auth Group, and obtained a Client ID and Secret for your credentials.
 
 ## Getting Started
 
@@ -109,6 +108,14 @@ As with the global setup, you must choose a provider and the resulting data requ
 
 #### Privakey Patch Request
 
+Before enabling Privakey on the Auth Group, you must [register for a cloud account here]() and create an App Space that represents your Auth Group. When creating the App Space, you will need to configure a callback URL. This will be the endpoing that Privakey makes requests to on your instance of UE Auth to notify you of selections by the user when challenged. The callback url endpint you must use is: https://YOURDOMAIN.com/{your-auth-group-id}/mfa/callback
+
+You can read about the [callback endpoint here](https://qa.ueauth.io/api#operation/mfaCallback).
+
+Upon configuring your account, you will also be provided with a Client Id and Secret that allows for credentialed requests to your App Space. You will need them when conifiguring your Auth Group.
+
+Next, make the below PATCH request to configure your Auth Group.
+
 ```json
 [
   {
@@ -155,7 +162,20 @@ Depending on whether or not the Auth Group is forcing MFA, users can either opt-
 
 ### Opt-In
 
-tbd...
+There are two ways to enable MFA for a user account.
+
+1. Use the MFA Recovery Wizard
+2. Build an experience using the [Account Patch API](https://qa.ueauth.io/api#operation/patchAccount) and [MFA Challenge API](https://qa.ueauth.io/api#tag/MFA-Challenge)
+
+#### Wizard
+
+The MFA Recovery Wizard is a central experience built into UE Auth that follows the following diagram.
+
+(Picture)
+
+#### API Centric
+
+In order to facilitate opt-in to MFA for a user, the following sequence is required.
 
 ### Enforced
 
