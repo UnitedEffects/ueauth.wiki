@@ -169,9 +169,9 @@ There are two ways to enable MFA for a user account.
 
 #### Wizard
 
-The MFA Recovery Wizard is a central experience built into UE Auth that follows the following diagram.
+The MFA Recovery Wizard is a central experience built into UE Auth that follows this diagram.
 
-(Picture)
+![Flow Diagram of MFA Recover Wizard](https://info.unitedeffects.com/docs/mfaRecoverWizard.png)
 
 #### API Centric
 
