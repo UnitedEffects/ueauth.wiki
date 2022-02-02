@@ -178,14 +178,14 @@ The MFA Recovery Wizard is a central experience built into UE Auth that follows 
 In order to facilitate opt-in to MFA for a user through a different experience, you will need to implement something similar to the flow above using the MFA API. This includes generateing a STATE value that is represented throughout the flow, something UE Auth does automatically in the Wizard. In the flow diagram image, those steps that are colored <span sytle="color: blue">BLUE</span> must be handled in whatever UX you design. They are lettered so as to allow references below:
 
 * **A** - Basic Auth username and password to [POST /api/{group}/instructions](https://qa.ueauth.io/api#operation/mfaInstructions)
-	* *Request*:
 ```json
+// Request:
 {
 	"state":"YOUR_GENERATED_STRING_REPRESENTING_A_UNIQUE_VALUE_SPECIFIC_TO_THIS_INTERACTION"
 }
 ````
-	* *Response assuming user was previously enabled*:
 ```json
+//Response assuming user was previously enabled:
 {
 	"token":"A_ONETIME_ACCESS_TOKEN_TO_VERIFY_IDENTITY",
 	"url":"https://YOURDOMAIN.com/api/{group}/safe-recover",
