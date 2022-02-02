@@ -160,12 +160,26 @@ You'll notice that in both example requests, there is a property called "require
 
 Depending on whether or not the Auth Group is forcing MFA, users can either opt-in or be forced through setup on their next login.
 
-### Opt-In
+### Opt-In & Recovery
 
 There are two ways to enable MFA for a user account.
 
 1. Use the MFA Recovery Wizard - /{group}/recover-mfa
 2. Build an experience using the [MFA Challenge API](https://qa.ueauth.io/api#tag/MFA-Challenge)
+
+**Note** that in the below details, you are never directly enabling mfa on the Account object with an API call. That said, this is possible, though it would not actually bind the user in any way and they'd still need to go through an MFA binding flow such as the one provided by the MFA Recovery Wizard. Nevertheless, either for debugging or other reasons, you may need to update the Account directly. This would require Root level permissions if the account is not your own and uses a PATCH. [PATCH /api/{group}/account/{id}](https://qa.ueauth.io/api#operation/patchAccount):
+
+```json
+[
+	{
+		"op": "replace",
+		"path": "/mfa",
+		"value": {
+			"enabled":true
+		}
+	}
+]
+```
 
 #### Wizard
 
@@ -234,19 +248,22 @@ In order to facilitate opt-in to MFA for a user through a different experience, 
 
 ### Enforced
 
-tbd...
+If you have selected to enforce MFA for the Auth Group, optional onboarding is not necassary. The login screen will recognize that user has not enrolled and move them into a similar flow as above to provide the user with appropriate instructions. At this point the login screen will provide a button to go back and login now that MFA has been enabled. Everything from that point is behind the scenes in terms of managing the actual MFA challenge and login; however, here is the flow for reference:
 
-### Recovery
+![Login Interaction Diagram](https://info.unitedeffects.com/docs/loginflow.png)
 
-tbd...
+* **A**: On this step, its worth noting that UE Auth will attempt to validate the incoming callback to ensure it is valid. Once validated, the record is persisted within the UE Auth database for a period of 10 minutes (TTL).
+* **B**: While waiting for the approval, the login screen is polling the [MFA Challenge API - GET /api/{group}/mfa/{providerKey}/account/{accountId}/interaction/{uid}/status](https://qa.ueauth.io/api#operation/mfaStatus).
+* **C**: Once confirmed, login continues with the desired OIDC flow - in this example Code Authorization
+
 
 
 ## Contributing a Provider
 
 You may want to contribute a new provider through a Pull Request. Here is where in the code you can find the various providers.
 
-(PICTURE OF CODE)
+![Snapshot of UE Auth code showing where providers for MFA are defined](https://info.unitedeffects.com/docs/CodeView.png)
 
 ### The Challenge Interface
 
-tbd...
+DETAILS COMING SOON
