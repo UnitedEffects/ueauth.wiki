@@ -266,4 +266,237 @@ You may want to contribute a new provider through a Pull Request. Here is where 
 
 ### The Challenge Interface
 
-DETAILS COMING SOON
+The challenge interface that a provider must implement should live in a directory under ./src/api/plugins/challenge/, as the other providers do and must be implemented as follows:
+
+```javascript
+import axios from 'axios'; // It is assumed you will be making requests to the provider, do so with axios
+import Boom from '@hapi/boom';
+import dal from '../dal';
+
+const config = require('../../../../config');
+
+/**
+ * These should be all of the axios based requests required within the functions below
+ * @type {{bind: string, devices: string, domain: string, challenge: string, revoke: string, validate: string}}
+ */
+const API = {
+	domain: 'https://primarydomain.com',
+	challenge: '/challenge',
+	validate: '/request',
+	bind: '/bind',
+	devices: '/devices/getAll',
+	revoke: '/device/revoke'
+	// additional as interface functions require...
+};
+
+/**
+ * If the provider has an app, use something like this to map the links for the instructions
+ * @type {{android: string, ios: string}}
+ */
+const APP_LINKS = {
+	android: 'https://play.google.com/store/apps/details?id=com.yourapp',
+	ios: 'https://apps.apple.com/us/app/yourapp/'
+};
+
+/**
+ * In all of the methods below, its possible that you may not need the data coming from the "provider" parameter.
+ * If so, you can just ignore it. Its there if you need it.
+ * @type {{bindInstructions(*, *): Promise<{instructions: string[], qrCode: string}>, validateRequest(*, *=): AxiosPromise<any>, devices(*, *, *): Promise<*[]>, findChallengeAndUpdate(*, *, *=): Promise<*>, bindUser(*, *, *): Promise<{appSpaceName}|{appSpaceGuid}|{sessionToken}|T>, sendChallenge(*, *, *, *): Promise<{provider: string, response: {transactionId}|T, id: (options?: Joi.GuidOptions) => ({transactionId}|T)}>, revoke(*, *, *=): AxiosPromise<any>}}
+ */
+const api = {
+	/**
+	 * You must be able to provide instructions in this format.
+	 * The qrCode return is optional but if you are not using it,
+	 * make sure your instructions provide enough detail to enable the user.
+	 * @param provider
+	 * @param bindData
+	 * @returns {Promise<{instructions: string[], qrCode: string}>}
+	 */
+	async bindInstructions(provider, bindData) {
+		const instructions = [
+			`Download the app, available on <a target='_blank' href='${APP_LINKS.android}'>Google Play</a> and the <a target='_blank' href="${APP_LINKS.ios}">App Store.</a>`,
+			'Open the app on your device and ....',
+			'When ready, click the button below or follow the equivalent instruction.'
+		];
+		return {
+			instructions,
+			qrCode: bindData.qrCode //one possible source... you may have to construct the code
+		};
+	},
+	/**
+	 * This is called through the callback of the provider
+	 * @param provider
+	 * @param ag <-- AuthGroup
+	 * @param data
+	 * @returns {Promise<*>}
+	 */
+	async findChallengeAndUpdate(provider, ag, data) {
+		//ignoring provider parameter for this implementation
+		/**
+		 * You must validate that somewhere in your data object you have the uid and accountId
+		 * You must ensure there is an identifier you can use as the providerKey
+		 * Finally, you must ensure that you have a selection from the user
+		 * that you can map to a "state" = "approved" or "denied
+		 *
+		 * These are just examples as your data object may look diferent
+		 */
+		if(!data.id) throw Boom.badRequest('No ID is provided');
+		if(!data.uid) throw Boom.badRequest('Need the UID');
+		if(!data.accountId) throw Boom.badRequest('Need the AccountId');
+		if(!data.selection) throw Boom.badRequest('No action by user');
+		const id = data.id;
+		const state = data.selection;
+		const uid = data.uid;
+		const accountId = data.accountId;
+
+		/**
+		 * You must validate this data. You may need to tweak the provider or data parameters
+		 * @type {AxiosResponse<any>}
+		 */
+		const validate = await api.validateRequest(provider, id);
+		// Ensure the response matches
+		if(validate?.id !== data.id ||
+			validate?.uid !== data.uid ||
+			validate?.selection !== data.selection) {
+			throw Boom.badRequest('Invalid Callback Detected');
+		}
+
+		/**
+		 * Use the Database interface to find and update the internal reference to the selection made
+		 * @type {{uid, accountId, authGroup, state: (*|string|null), providerKey: (options?: Joi.GuidOptions) => ({selection}|{accountId}|{uid}|{id}|*)}}
+		 */
+		const update = {
+			uid,
+			accountId,
+			providerKey: data.guid,
+			authGroup: ag.id,
+			state
+		};
+		return dal.findChallengeAndUpdate(update);
+	},
+	/**
+	 * This is how we bind a user to a device
+	 * @param provider
+	 * @param authGroup
+	 * @param account
+	 * @returns {Promise<{appSpaceName}|{appSpaceGuid}|{sessionToken}|T>}
+	 */
+	async bindUser(provider, authGroup, account) {
+		const options = {
+			url: `${API.domain}${API.bind}`,
+			// YOUR PROVIDER REQUEST OPTIONS
+		};
+		const result = await axios(options);
+		if(!result.data) throw Boom.failedDependency('Bind request unsuccessful');
+		return result.data;
+	},
+	/**
+	 * Your function to send a challenge
+	 * @param provider
+	 * @param authGroup
+	 * @param account
+	 * @param uid
+	 * @returns {Promise<{provider: string, response: ({transactionId}|T), id: (options?: Joi.GuidOptions) => ({transactionId}|T)}>}
+	 */
+	async sendChallenge(provider, authGroup, account, uid) {
+		// You can use this to construct your callback on the fly
+		const callback = `${config.PROTOCOL}://${(authGroup.aliasDnsOIDC) ? authGroup.aliasDnsOIDC : config.SWAGGER}/api/${authGroup.id}/mfa/callback`;
+		
+		const options = {
+			url: `${API.domain}${API.challenge}`,
+			// YOUR PROVIDER AXIOS REQUEST TO CHALLENGE
+			data: {
+				// MAKE SURE YOU ARE SENDING ACCOUNT AND UID SO YOU CAN VALIDATE ON CALLBACK
+				callback,
+				meta: {
+					accountId: account.accountId,
+					uid
+				}
+			}
+		};
+		const result = await axios(options);
+		if(!result?.data?.id) {
+			throw Boom.failedDependency('No provider key');
+		}
+		if(result?.data?.uid !== uid) {
+			throw Boom.failedDependency('Mismatch of Interaction ID and MFA transaction');
+		}
+		if(result?.data?.accountId !== account.accountId) {
+			throw Boom.failedDependency('Mismatch of Account ID and MFA transaction');
+		}
+
+		// Save a record of the challenge so login can poll for updates
+		try {
+			await dal.saveChallenge({
+				authGroup: authGroup.id,
+				providerKey: result.data.id,
+				uid,
+				accountId: account.accountId,
+				state: 'pending'
+			});
+		} catch (error) {
+			// If there is a duplicate entry, move on and ignore
+			// Otherwise, throw the error
+			if(error.code !== 11000) throw error;
+		}
+		
+		/**
+		 * Always return id, provider, and the result
+		 */
+		return {
+			id: result.data.id,
+			provider: 'provider-name',
+			response: result.data
+		};
+	},
+	/**
+	 * Used to ensure callbacks are correct
+	 * @param provider
+	 * @param id
+	 * @returns {AxiosPromise<any>}
+	 */
+	async validateRequest(provider, id) {
+		const options = {
+			url: `${API.domain}${API.validate}`,
+			// YOUR PROVIDER OPTIONS FOR AXIOS VALIDATE
+		};
+		return axios(options);
+	},
+	/**
+	 * This should return every device registerd to the user
+	 * @param provider
+	 * @param authGroup
+	 * @param account
+	 * @returns {Promise<*[]>}
+	 */
+	async devices(provider, authGroup, account) {
+		const options = {
+			url: `${API.domain}${API.devices}`,
+			// YOUR AXIOS REQUEST CONFIG TO RETURN DEVICES
+		};
+		const result = await axios(options);
+		if(!result?.data) throw Boom.failedDependency();
+		
+		// It is assumed that the response is an array of objects
+		// You should make sure that there is an "id" property for each object of the array
+		return result.data;
+	},
+	/**
+	 * This will revoke a device
+	 * @param provider
+	 * @param authGroup
+	 * @param device
+	 * @returns {AxiosPromise<any>}
+	 */
+	async revoke (provider, authGroup, device) {
+		const options = {
+			url: `${API.domain}${API.revoke}`,
+			// YOUR AXIOS REQUEST TO REVOKE A DEVICE
+		};
+		return axios(options);
+	}
+};
+
+export default api;
+```
+
