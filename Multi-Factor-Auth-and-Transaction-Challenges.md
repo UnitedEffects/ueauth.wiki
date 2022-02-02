@@ -15,7 +15,7 @@
 UE Auth uses the plugin system to enable MFA via transaction challenges. The code allows for multiple providers to be added over time as long as they respect the interface. Currently, there are two possible providers:
 
 1. http-proxy: A generic proxy system that passes all request to an external service (not provided by United Effects) that manages the various elements of binding user devices to accounts, issuing device challenges, revoking devices, and providing installation and setup instructions.
-2. [privakey](https://privakey.com): Privakey has partnered with United Effects to enable their solution as a provider. Their API has been adapted through the challenge interface and is available throughout UE Auth. [Privakey](https://privakey.com) as a provider allows each Auth Group to create their own privakey cloud account and configure UE Auth to use that account, enabling a more customized MFA experience per Auth Group platform instance. Additionally, Privakey allows for the possibility of each Auth Group to create their own branded version of the AuthWallet mobile app used, though this feature is not provided by the UE Auth repository in any way. You can read more about Privakey with the following links:
+2. [privakey](https://privakey.com): Privakey has partnered with United Effects to enable their solution as a provider. Their API has been adapted through the challenge interface and is available throughout UE Auth. [Privakey](https://privakey.com) as a provider allows each Auth Group to create their own privakey cloud account and configure UE Auth to use that account, enabling a more customized MFA experience per Auth Group platform instance. Privakey key represents unique user pools through what they call an "App Space", which correlates one-to-one with the concept of an Auth Group. When signing up with Privakey, you can create multiple App Spaces, but you must pick one to represent the unique user pool of your Auth Group. Additionally, Privakey allows for the possibility of each Auth Group to create their own branded version of the AuthWallet mobile app used, though this feature is not provided by the UE Auth repository in any way. You can read more about Privakey with the following links:
 	* https://privakey.com
 	* https://docs.privakey.com/reference
 	* https://tech.privakey.com/cloudAdoption
@@ -28,6 +28,7 @@ This approach allows UE Auth to add additional provider options over time.
 * You have Root Auth Group access to enable global settings if those settings are not enabled already
 * If you do not have Root access but global settings are enabled, then you have admin permissions for your Auth Group to change those settings
 * The instructions provided here are specific to the API and assume all interaction is through http requests. If you are attempting to enable MFA in the commercial product [UE Core provided by United Effects](https://unitedeffects.com), this guide may be helpful but does not provide any details regarding that user experience. Please [contact United Effects directly](mailto:team@unitedeffects.com) for instructions. 
+* If you are using the Privakey provider option, you have registered with Privakey, created an App Space in their cloud solution representing your Auth Group, and obtained a Client ID and Secret for your credentials.
 
 ## Getting Started
 
@@ -37,18 +38,116 @@ In order to utilize MFA the following high level steps must be taken. This guide
 2. **Global Setup**: Enable the global MFA plugin and select which provider(s) the Auth Groups will be able to utilize
 3. **Auth Group Setup**: Ensure the notifications are enabled and then enable the mfaChallenge option on an Auth Group. Choose whether or not Auth Group Accounts must use MFA or have an option to opt-in
 
-### Notifications
+### Notifications (root required)
 
 You can read about how the notifications plugin works and how to enable it here: [Notification Plugin](https://github.com/UnitedEffects/ueauth/wiki/Notification-Plugin)
  
-### Global Setup
+### Global Setup (root required)
 
-tbd....
+To enable MFA challenges you must use the Plugin API endpoint: POST /api/plugins/global/mfa-challenge. You can see this API documented here on our [Demo Site](https://qa.ueauth.io/api#tag/Plugins/paths/~1api~1plugins~1global~1mfa-challenge/post).
+
+The request will be slightly different depending on the provider. In all instances, the currentVersion must be the version of the plugin object that exists at the time of the update. It will increment with each post. You can see the current version using this API: [GET LATEST PLUGIN SETTINGS](https://qa.ueauth.io/api#operation/getLatestPluginOptions)
+
+#### Privakey
+
+Because the majority of the configuration for the privakey provider is at the Auth Group level and the privakey API is hardcoded, this is a rather straight forward POST.
+
+```json
+{
+  "enabled": true,
+  "currentVersion": 1,
+  "type": "privakey"
+}
+```
+#### Http-proxy
+
+With the proxy configuration, more data is required to enable the integration. Each field is described in the API documentation [linked above](https://qa.ueauth.io/api#tag/Plugins/paths/~1api~1plugins~1global~1mfa-challenge/post). The specifics of the api paths required are covered below in the Challenge Interface section.
+
+```json
+{
+  "enabled": true,
+  "currentVersion": 1,
+  "type": "http-proxy",
+  "api": {
+    "domain": "https://yourproxyendpoint.com",
+    "challenge": "/challenge/path",
+    "validate": "/validate/path",
+    "bind": "/bind/path",
+    "devices": "/devices/path",
+    "revoke": "/revoke/path"
+  },
+  "proxyEnableScreen": "https://example.com/complete/setup",
+  "proxyEnableScreenButtonText": "Click Me for Setup",
+  "proxyEnableInstructions": "Do this first - Do this next - Click the button to proceed"
+}
+```
 
 
 ### Auth Group Setup
 
-tbd...
+Once enabled globally, Auth Groups can now enable MFA for themselves. If more than one provider is defined globally, it is possible for Auth Groups to implement different MFA providers. In other words, Auth Group A may have 'privakey' while Auth Group B may have 'http-proxy'. For simplicity, we recommend you only implement a single provider globally and this is how our commercial implementation works today.
+
+The MFA challenge configuration of the Auth Group can be found within the config property: authGroup.config.mfaChalleng. For an example of the full Auth Group object, you can look at the response object of the [GET /api/group/{id} endpoint here](https://qa.ueauth.io/api#tag/Auth-Groups/paths/~1api~1group~1{id}/get). Expand the config property and you should see mfaChallenge.
+
+
+```json
+{
+	...,
+	"config": {
+		...,
+		"mfaChallenge": {
+			"enable": true,
+			"required": false,
+			"type": "http-proxy",
+			"meta": { }
+		}
+	}
+}
+```
+
+As with the global setup, you must choose a provider and the resulting data required is a little different depending on the provider. Additionally, because this is an update to the Auth Group object, you would use the [PATCH /api/group/{id} endpoint](https://qa.ueauth.io/api#tag/Auth-Groups/paths/~1api~1group~1{id}/patch) which utilizes JSON Patch schema.
+
+#### Privakey Patch Request
+
+```json
+[
+  {
+    "op": "replace",
+    "path": "/config/mfaChallenge",
+    "value": {
+		"enable": true,
+		"required": false,
+		"type":"privakey",
+		"meta": {
+			"privakeyClient":"Your-Cloud-Privakey-AppSpace-Client-Id",
+			"privakeySecret":"Your-Cloud-Privakey-AppSpace-Secret"
+		}
+	}
+  }
+]
+```
+
+**NOTE**: The meta object is used to capture the App Space credentials required for the Privakey provider integration.
+
+#### Http-proxy Patch Request
+
+```json
+[
+  {
+    "op": "replace",
+    "path": "/config/mfaChallenge",
+    "value": {
+		"enable": true,
+		"required": false,
+		"type":"http-proxy"
+	}
+  }
+]
+```
+
+#### Enforcement
+
+You'll notice that in both example requests, there is a property called "required". When set to false, users may opt-in with MFA and will be able to log into products even if they do not have MFA enabled. If set to true, this will force every user through an MFA onboarding on their first login attempt to any product (i.e. oidc /auth request against a registered client).
 
 ## User Enablement and Flows
 
