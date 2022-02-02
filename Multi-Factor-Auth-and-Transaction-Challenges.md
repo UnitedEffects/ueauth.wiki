@@ -194,14 +194,14 @@ In order to facilitate opt-in to MFA for a user through a different experience, 
 ````
 * **B** - You must ask the user how they will identify themselves because this flow will destroy an existing MFA binding. Alternatively, you could enforce a single approach such as email for all interactions.
 * **C** - Bearer with previously gained token to [POST /api/{group}/safe-recover]()
-*Reqeust assuming user picked device*:
+	* *Reqeust assuming user picked device*:
 ```json
 {
 	"selection":"device",
 	"state":"YOUR_GENERATED_STRING_REPRESENTING_A_UNIQUE_VALUE_SPECIFIC_TO_THIS_INTERACTION"
 }
 ```
-*Resposne assuming provider is privakey*:
+	* *Resposne assuming provider is privakey*:
 ```json
 {
 	"selection":"device",
@@ -211,7 +211,7 @@ In order to facilitate opt-in to MFA for a user through a different experience, 
 }
 ```
 * **D** - With step C, you must wait for the user to either retrieve the emailed code and provide it to the interface or to complete approval on the device. You should instruct the user to not click "proceed" until they have completed this step. You will then proceed with your second call to [POST /api/{group}/instructions]()
-*Request assuming above selection was device*: keep in mind that if email was selected, you'd also send "code"
+	* *Request assuming above selection was device*: keep in mind that if email was selected, you'd also send "code"
 ```json
 {
 	"state":"YOUR_GENERATED_STRING_REPRESENTING_A_UNIQUE_VALUE_SPECIFIC_TO_THIS_INTERACTION",
@@ -220,7 +220,7 @@ In order to facilitate opt-in to MFA for a user through a different experience, 
 }
 ```
 * **E** - The final instruction request (or the first if the user was not previously MFA enabled) will respond as follows after validating the identity interaction. You should display this on the screen in some way to help the user register their device and bind themselves. **At this point, if the user had a device previously registered, it has been revoked**
-*Response*:
+	* *Response*:
 ```json
 {
 	"instructions":["line by line", "instructions", "to be displayed", "each index is another line"],
