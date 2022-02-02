@@ -331,7 +331,6 @@ const api = {
 	 * @returns {Promise<*>}
 	 */
 	async findChallengeAndUpdate(provider, ag, data) {
-		//ignoring provider parameter for this implementation
 		/**
 		 * You must validate that somewhere in your data object you have the uid and accountId
 		 * You must ensure there is an identifier you can use as the providerKey
