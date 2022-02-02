@@ -108,7 +108,7 @@ As with the global setup, you must choose a provider and the resulting data requ
 
 #### Privakey Patch Request
 
-Before enabling Privakey on the Auth Group, you must [register for a cloud account here]() and create an App Space that represents your Auth Group. When creating the App Space, you will need to configure a callback URL. This will be the endpoing that Privakey makes requests to on your instance of UE Auth to notify you of selections by the user when challenged. The callback url endpint you must use is: https://YOURDOMAIN.com/{your-auth-group-id}/mfa/callback
+Before enabling Privakey on the Auth Group, you must [register for a cloud account here]() and create an App Space that represents your Auth Group. When creating the App Space, you will need to configure a callback URL. This will be the endpoing that Privakey makes requests to on your instance of UE Auth to notify you of selections by the user when challenged. The callback url endpint you must use is: https://YOURDOMAIN.com/api/{your-auth-group-id}/mfa/callback
 
 You can read about the [callback endpoint here](https://qa.ueauth.io/api#operation/mfaCallback).
 
