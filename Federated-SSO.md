@@ -232,4 +232,94 @@ Updating a UE Auth Client is still done through the standard OIDC /reg endpoint;
 4. Direct your users to Login: https://YOURUEUATHDOMAIN.com/{group}/auth?client_id=client_id_from_step_3&response_type=code&redirect_uri=https://yourapp.com/signin&scope=openid&state=abc123&resource=https://YOURAPPAPI.com&nonce=123abc"
 5. Configure your app with an OIDC client to interpret the incoming tokens and validate the resource (audience)
 
+### Creating a B2B Enterprise Application with Per Customer SSO
+
+1. Create a Product representing the App: [POST /api/{group}/product ](https://qa.ueauth.io/api#operation/createProduct)
+2. (optional) Create some permissions for your Product ([see an overview of the Permissions system](https://github.com/UnitedEffects/ueauth/wiki/UE-Auth-Permissions)): [POST /api/{group}/permissions](https://qa.ueauth.io/api#operation/createPermission)
+3. (optional) Create some global roles to organize the permissions in step 2: [POST /api/{group}/roles](https://qa.ueauth.io/api#operation/createRole)
+4. Create a Client to allow a login experience for your Application. Since this is an Enterprise app, you do not need to (though you can if you want to) include any of the social login options from the previous example; however, you will want to ensure that organizations can configure their own SSO: [POST /{group}/reg](https://qa.ueauth.io/api#tag/OIDC/paths/~1{group}~1reg/post)
+	* remember that you'll need to request an initial access token to use the /reg endpoint
+	
+```javascript
+// Example client post assuming we have no global SSO configs and want orgs to be able to create their own SSO
+{
+  "application_type": "web",
+  "grant_types": ["authorization_code"],
+  "post_logout_redirect_uris": ["https://yourapp.com/signout"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "introspection_endpoint_auth_method": "none",
+  "revocation_endpoint_auth_method": "none",
+  "client_name": "My Awesome App",
+  "client_label": "login",
+  "redirect_uris": ["https://yourapp.com/signin"],
+  "client_skip_consent": false,
+  "client_optional_skip_logout_prompt": false,
+  "associated_product": "your-product-id-from-step-2",
+  "register_url": "https://yourapp.com/register",
+  "tos_url": "https://yourapp.com/termsofservice",
+  "policy_url": "https://yourapp.com/privacypolicy",
+  "client_federation_options": [],
+  "client_allow_org_federation": true
+}
+
+```
+
+5. Create an Organization representing your customer and configure SSO options: [POST /api/{group}/organization](https://qa.ueauth.io/api#tag/Organizations/paths/~1api~1{group}~1organizations/post)
+
+```javascript
+// Example organization post assuming we want to configure OIDC SSO
+{
+{
+  "externalId": "123456789",
+  "name": "Acme Rockets Inc.",
+  "description": "Acme Rockets is proud to serve the US coyote population for the better part of 70 years.",
+  "type": "customer",
+  "contactName": "Jill Anyone",
+  "contactAddress": "123 Main St. Gotham, XY 12345",
+  "contactPhone": "111-555-1234",
+  "contactEmail": "help@acmerockets.com",
+  "restrictEmailDomains": true,
+  "emailDomains": [
+    "acmerockets.com"
+  ],
+  "access": {
+    "required": true,
+    "terms": "https://acmerockets.com/termsofaccess",
+    "termsVersion": "1"
+  },
+  "profileNotifications": true,
+  "ssoLimit": true,
+  "ssoAddAccountToOrg": true,
+  "sso": {
+    "oidc": {
+      "name": "Acme Rockets Login",
+      "buttonText": "Acme Rockets SSO",
+      "PKCE": false,
+      "client_id": "acme-rockets-idp-client-id",
+      "client_secret": "acme-rockets-idp-client-secret",
+      "response_type": "code",
+      "grant_type": "authorization_code",
+      "discovery_url": "https://acmerockets.com/auth/.well-known/openid-configuration",
+      "scopes": [
+        "email"
+      ]
+    }
+  }
+}
+}
+
+```
+
+6. The above post will create the Org and an Administrative Domain. We need to bootstrap user access by creating the first administrative user (i.e. Customer/Organizatino Admin) and ensuring they have the UE Auth OrganizationAdmin role.
+	* First create and add the user who will be admin to this organization in one step using [PUT /api/{group}/organization/{orgId}/account](https://qa.ueauth.io/api#operation/writeAccountToOrg)
+	* Next add the admin domain and admin role to the user using [PUT /api/{group}/organization/{orgId}/account/{accountId}](https://qa.ueauth.io/api#operation/defineUserAccess)
+7. Direct your users to customer specific login and include the "access" scope: https://YOURUEUATHDOMAIN.com/{group}/auth?client_id=client_id_from_step_3&response_type=code&redirect_uri=https://yourapp.com/signin&scope=openid access&state=abc123&resource=https://YOURAPPAPI.com&nonce=123abc&org=123456789"
+	* They will see a button called "Acme Rockets SSO"
+	* Your admin will be able to login this way
+	* Others will also be able to login this way assuming they have email addresses anding in "acmerockets.com"
+	* As users login, they will automatically be added to the organization
+	* The Admin can then set them up appropriately with permissions
+8. Configure your app with an OIDC client to interpret the incoming tokens and validate the resource (audience) and access permissions. You can inspect all permissions using [GET /api/{group}/access/validate](https://qa.ueauth.io/api#tag/Validate-Access)
+
 ## Social Login Configuration PATCH Requests
