@@ -89,9 +89,9 @@ You can see below an example of how an Auth Group persists federation options. Y
 
 If an Auth Group were configured as above, there would be 3 possible globally available federation options:
 
-**Google** - Where the components for encoding as a string are: "specification" = "oidc", "provider" = "google", and "name" = "google_standard". ENCODED = "oidc.google.google_standard"
-**Custom** - Where the components for encoding as a string are: "specification" = "oidc", "provider" = "custom", and "name" = "random_identity_provider". ENCODED = "oidc.custom.random_identity_provider"
-**LinkedIn** - Where the components for encoding as a string are: "specification" = "oauth2", "provider" = "linkedin", and "name" = "linkedin_test". ENCODED = "oauth2.linkedin.linkedin_test"
+* **Google** - Where the components for encoding as a string are: "specification" = "oidc", "provider" = "google", and "name" = "google_standard". ENCODED = "oidc.google.google_standard"
+* **Custom** - Where the components for encoding as a string are: "specification" = "oidc", "provider" = "custom", and "name" = "random_identity_provider". ENCODED = "oidc.custom.random_identity_provider"
+* **LinkedIn** - Where the components for encoding as a string are: "specification" = "oauth2", "provider" = "linkedin", and "name" = "linkedin_test". ENCODED = "oauth2.linkedin.linkedin_test"
 
 ### Supported Social Login Providers
 
@@ -158,10 +158,10 @@ Typically, SSO integration requires creating and configuring a Client on the oth
 
 https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/{specification}/{provider}/{name}
 
-**Auth Group Google Example**: https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/oidc/google/google_standard
-**Auth Group LinkedIn Example**: https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/oauth2/linkedin/linkedin_test
-**Organization SSO Example**: https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/oidc/org:3fa85f64-5717-4562-b3fc-2c963f66afa6/company_sso
-**Organization SSO Example with External ID**: https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/oidc/org:some-customer-used-id/company_sso
+* **Auth Group Google Example**: https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/oidc/google/google_standard
+* **Auth Group LinkedIn Example**: https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/oauth2/linkedin/linkedin_test
+* **Organization SSO Example**: https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/oidc/org:3fa85f64-5717-4562-b3fc-2c963f66afa6/company_sso
+* **Organization SSO Example with External ID**: https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/oidc/org:some-customer-used-id/company_sso
 
 In general, when configuring redirects for Organizations, its best to add both the URL with the ID and the URL with the external ID. You should also add additional URLs to cover custom domains if that has been implemented.
 
