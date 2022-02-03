@@ -264,11 +264,9 @@ You may want to contribute a new provider through a Pull Request. Here is where 
 
 ![Snapshot of UE Auth code showing where providers for MFA are defined](https://info.unitedeffects.com/docs/CodeView.png)
 
-### The Challenge Interface
+Implementing a new provider can be done in 4 steps.
 
-The challenge interface that a provider must implement should live in a directory under ./src/api/plugins/challenge/, as the other providers do and must be implemented described.
-
-#### Provider
+### 1. Provider Challenge Interface
 
 First you must create the interface of the provider itself. Create a directory under ./src/api/plugins/challenge named after your provider. Then create a javascript file under that directory called "interface.js". Using the code below as a template to populate "interface.js", ensure all of the methods described are represented and define the functionality necassary.
 
@@ -529,7 +527,7 @@ const api = {
 export default api;
 ```
 
-#### Interface Selector
+#### 2. Interface Selector
 
 Next you must update the interface selector function within ./src/api/plugins/challenge/challenge.js to account for your new provider. Update the code as follows:
 
@@ -568,7 +566,7 @@ async function interfaceSelector(ag, global) {
 }
 ```
 
-#### DB and API Enums
+#### 3. DB and API Enums
 
 Lastly, you'll need to make it possible to choose this provider as a global option and per Auth Group.
 
@@ -579,6 +577,6 @@ Lastly, you'll need to make it possible to choose this provider as a global opti
 	* writeMfaChallenge Object to update global plugin API
 	* agConfigOptions Object under mfaChallenge to update Auth Group API. Note that the descriptor of meta provides context if additional info is required.
 
-#### Test and Pull Request
+#### 4. Test and Pull Request
 
-Once you have implemented the changes, please include any additional unit tests necessary and submit a pull request.
+Once you have implemented the changes, please include any additional unit tests necassary and submit a pull request.
