@@ -266,9 +266,15 @@ You may want to contribute a new provider through a Pull Request. Here is where 
 
 ### The Challenge Interface
 
-The challenge interface that a provider must implement should live in a directory under ./src/api/plugins/challenge/, as the other providers do and must be implemented as follows:
+The challenge interface that a provider must implement should live in a directory under ./src/api/plugins/challenge/, as the other providers do and must be implemented described.
+
+#### Provider
+
+First you must create the interface of the provider itself. Create a directory under ./src/api/plugins/challenge named after your provider. Then create a javascript file under that directory called "interface.js". Using the code below as a template to populate "interface.js", ensure all of the methods described are represented and define the functionality necassary.
 
 ```javascript
+// Store me at ./src/api/plugins/challenge/YOURPROVIDERNAME/interface.js
+
 import axios from 'axios'; // It is assumed you will be making requests to the provider, do so with axios
 import Boom from '@hapi/boom';
 import dal from '../dal';
@@ -523,3 +529,45 @@ const api = {
 export default api;
 ```
 
+#### Interface Selector
+
+Next you must update the interface selector function within ./src/api/plugins/challenge/challenge.js to account for your new provider. Update the code as follows:
+
+```javascript
+import privakey from './privakey/interface';
+import httpProxy from './http-proxy/interface';
+// ADD A REFERENCE TO YOUR PROVIDER
+import yourProvider from './your-provider/interface';
+
+const config = require('../../../config');
+
+async function interfaceSelector(ag, global) {
+	let settings;
+	if(!global) {
+		settings = await plugins.getLatestPluginOptions();
+	} else settings = JSON.parse(JSON.stringify(global));
+	if(ag?.config?.mfaChallenge?.enable === true &&
+		settings?.mfaChallenge?.enabled === true) {
+		const provider = settings.mfaChallenge.providers.filter((p) => {
+			return (p.type === ag.config.mfaChallenge.type);
+		});
+		if(!provider.length) throw Boom.failedDependency('An AG mfa provider is specified that is not supported');
+		switch (provider[0].type.toLowerCase()) {
+		case 'http-proxy':
+			return { pInterface: httpProxy, provider: provider[0] };
+		case 'privakey':
+			return { pInterface: privakey, provider: provider[0] };
+		// ADD THE FOLLOWING TO THE SWITCH
+		case 'your-provider':
+			return { pInterface: yourProvider, provider: provider[0]};
+		default:
+			throw Boom.failedDependency('MFA configuration is currently unhandled - contact the Platform Admin');
+		}
+	}
+	return undefined;
+}
+```
+
+#### Test and Pull Request
+
+Once you have implemented the changes, please include any additional unit tests necassary and submit a pull request.
