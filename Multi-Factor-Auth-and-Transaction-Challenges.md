@@ -575,7 +575,7 @@ Lastly, you'll need to make it possible to choose this provider as a global opti
 1. Update ./src/api/plugins/model.js to include 'your-provider' (or however you want it referenced) to the mfaChallenge.providers[{type}] enum on the db model
 2. Update ./src/api/authGroup/model.js to include 'your-provider' (must match step 1) to the config.mfaChallenge.type enum on the db model
 	* You do not need to model anything you may store in mfaChallenge.meta. Instead, if there is a dependency, provide documentation to be added to the repo or ensure the description of the API (next step) includes the details
-3. Updte ./swagger.yaml objects to include the enum and possible descriptions or qualifiers:
+3. Update ./swagger.yaml objects to include the enum and possible descriptions or qualifiers:
 	* writeMfaChallenge Object to update global plugin API
 	* agConfigOptions Object under mfaChallenge to update Auth Group API. Note that the descriptor of meta provides context if additional info is required.
 
