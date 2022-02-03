@@ -175,7 +175,7 @@ Updating a UE Auth Client is still done through the standard OIDC /reg endpoint;
   ...restOfClientProperties,
   "client_federation_options": [
     "oidc.google.google_standard",
-	"oauth2.linkedin.linkedin_test"
+    "oauth2.linkedin.linkedin_test"
   ],
   "client_allow_org_federation": true,
   "client_skip_consent": false,
