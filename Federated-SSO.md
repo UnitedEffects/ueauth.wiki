@@ -323,3 +323,120 @@ Updating a UE Auth Client is still done through the standard OIDC /reg endpoint;
 8. Configure your app with an OIDC client to interpret the incoming tokens and validate the resource (audience) and access permissions. You can inspect all permissions using [GET /api/{group}/access/validate](https://qa.ueauth.io/api#tag/Validate-Access)
 
 ## Social Login Configuration PATCH Requests
+
+The following are example Auth Group PATCH requests for supported Social Logins. These are just a reference, though they should work as is:
+
+### Google
+
+```json
+[
+  {
+    "op": "add",
+    "path": "/config/federate/oidc/-",
+    "value": {
+		"name":"Google Example",
+		"provider":"google",
+		"buttonType":"google",
+		"buttonText":"Sign in with Google",
+		"PKCE":false,
+		"scopes":["email"],
+		"client_id":"GOOGLE-PROVIDED-CLIENT-ID",
+		"client_secret":"GOOGLE-PROVIDED-CLIENT-SECRET",
+		"discovery_url":"https://accounts.google.com/.well-known/openid-configuration"
+    }
+  }
+]
+```
+
+### LinkedIn
+
+```json
+[
+  {
+    "op": "add",
+    "path": "/config/federate/oauth2/-",
+    "value": {
+		"name":"LinkedIn Example",
+		"provider":"linkedin",
+		"buttonType":"linkedin",
+		"buttonText":"Sign in with LinkedIn",
+		"PKCE":false,
+		"client_id":"LINKDEDIN-PROVIDED-CLIENT-ID",
+		"client_secret":"LINKDEDIN-PROVIDED-CLIENT-SECRET",
+		"scopes": ["r_liteprofile","r_emailaddress"],
+		"accessTokenUri":"https://www.linkedin.com/oauth/v2/accessToken",
+		"authorizationUri":"https://www.linkedin.com/oauth/v2/authorization",
+		"profileUri":"https://api.linkedin.com/v2/me"
+    }
+  }
+]
+```
+
+### Microsoft
+
+```json
+[
+  {
+    "op": "add",
+    "path": "/config/federate/oidc/-",
+    "value": {
+		"name":"Office365",
+		"provider":"microsoft",
+		"buttonType":"standard",
+		"buttonText":"Sign in with Microsoft",
+		"PKCE": false,
+		"scopes":["email"],
+		"client_id":"MICROSOFT-CLIENT-ID",
+		"client_secret":"MICROSOFT-CLIENT-SECRET",
+		"scopes": ["email"],
+		"discovery_url": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration"
+    }
+  }
+]
+```
+
+### GitHub
+
+```json
+[
+  {
+    "op": "add",
+    "path": "/config/federate/oauth2/-",
+    "value": {
+		"name":"GitHub Example",
+		"provider":"github",
+		"buttonType":"standard",
+		"buttonText":"Sign in with GitHub",
+		"client_id":"GITHUB-CLIENT-ID",
+		"client_secret":"GITHUB-CLIENT-SECRET",
+		"scopes": ["email","profile"],
+		"accessTokenUri":"https://github.com/login/oauth/access_token",
+		"authorizationUri":"https://github.com/login/oauth/authorize",
+		"profileUri":"https://api.github.com/user"
+    }
+  }
+]
+```
+
+### Apple
+
+```json
+[
+  {
+    "op": "add",
+    "path": "/config/federate/oidc/-",
+    "value": {
+		"name":"Apple Example",
+		"provider":"apple",
+		"buttonType":"standard",
+		"buttonText":"Sign in with Apple",
+		"PKCE":false,
+		"client_id":"com.YOUR.APPLECLIENT",
+		"client_secret": "APPLE-CLIENT-SECRET",
+		"scopes": ["name", "email"],
+		"discovery_url":"https://appleid.apple.com/.well-known/openid-configuration"
+    }
+  }
+]
+
+```
