@@ -229,7 +229,7 @@ Updating a UE Auth Client is still done through the standard OIDC /reg endpoint;
 
 ```
 
-4. Direct your users to Login - https://YOURUEUATHDOMAIN.com/{group}/auth?client_id=client_id_from_step_3&response_type=code&redirect_uri=https://yourapp.com/signin&scope=openid email&state=abc123&resource=https://YOURAPPAPI.com&nonce=123abc
+4. Direct your users to Login: https://YOURUEUATHDOMAIN.com/{group}/auth?client_id=client_id_from_step_3&response_type=code&redirect_uri=https://yourapp.com/signin&scope=openid&state=abc123&resource=https://YOURAPPAPI.com&nonce=123abc"
 5. Configure your app with an OIDC client to interpret the incoming tokens and validate the resource (audience)
 
 ## Social Login Configuration PATCH Requests
