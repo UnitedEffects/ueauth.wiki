@@ -114,10 +114,10 @@ While the AuthGroup can configure multiple options to use on Products, an Organi
 
 ```javascript
 {
-	"id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-	"externalId": "some-customer-used-id",
-	"name": "Company Inc.",
-	...restOfOrganization,
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "externalId": "some-customer-used-id",
+    "name": "Company Inc.",
+    ...restOfOrganization,
     "restrictEmailDomains": true,
     "emailDomains": [
       "example.com"
@@ -166,6 +166,30 @@ https://YOURUEAUTHDOMAIN.com/{authGroup}/interaction/callback/{specification}/{p
 In general, when configuring redirects for Organizations, its best to add both the URL with the ID and the URL with the external ID. You should also add additional URLs to cover custom domains if that has been implemented.
 
 ### Clients
+
+Updating a UE Auth Client is still done through the standard OIDC /reg endpoint; however, a few additional properties are enabled to connect these pieces:
+
+```javascript
+{
+  "client_id": "6fa95f64-5717-4562-b3fc-2c963zdafa3"
+  ...restOfClientProperties,
+  "client_federation_options": [
+    "oidc.google.google_standard",
+	"oauth2.linkedin.linkedin_test"
+  ],
+  "client_allow_org_federation": true,
+  "client_skip_consent": false,
+  "client_optional_skip_logout_prompt": false,
+  "associated_product": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+}
+```
+
+* **client_federation_options** - You can see that two of our Auth Group encoded federation options are entered into this array. This means that when a login screen is generated with this client_id, these options will be represented as login buttons on the screen. Additionally, you will notice that the Organization SSO option is NOT listed here, and it should never be listed here. Organization federation options are handled on a case by case basis and injected into the mix only if the /auth url includes ?org=3fa85f64-5717-4562-b3fc-2c963f66afa6 or ?org=some-customer-used-id (using examples from above). Org SSO is an automated process and does not require additional configuration.
+* **client_allow_org_federation** - If this is false, the Organization SSO option/settings will never be display or processed. If you wish your product to respect an Organization's custom SSO settings, set this to true.
+* **client_skip_consent** - Indirectly related, when true, this would auto-authorize on the authorization screen everytime and not wait for user input
+* **client_optional_skip_logout_prompt** - Indirectly related, when true, this would skip the prompt when logout (/{group}/session/end) is called
+* **associated_product** - Clients are the technical components that make up Products. This is a field to associate your Client to a Product Id.
+
 
 ## Use Cases
 
