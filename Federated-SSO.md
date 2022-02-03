@@ -195,3 +195,41 @@ Updating a UE Auth Client is still done through the standard OIDC /reg endpoint;
 
 ### Creating a Direct to Consumer (B2C) App with Social Login Options
 
+1. Add the Social Login Federation SSO options you wish to make available to the Auth Group as described above using [PATCH /api/{group}/{id}](https://qa.ueauth.io/api#tag/Auth-Groups/paths/~1api~1group~1{id}/patch)
+	* See below for example configurations of the supported Social Logins
+2. Create a Product representing the App: [POST /api/{group}/product ](https://qa.ueauth.io/api#operation/createProduct)
+3. Create a Client to allow a login experience for your App and ensure you represent the Social SSO options you want to include using their encodings as described above: [POST /{group}/reg](https://qa.ueauth.io/api#tag/OIDC/paths/~1{group}~1reg/post)
+	* remember that you'll need to request an initial access token to use the /reg endpoint
+	
+```javascript
+// Example client post assuming we configured Google and LinkedIn as in the previous example
+{
+  "application_type": "web",
+  "grant_types": ["authorization_code"],
+  "post_logout_redirect_uris": ["https://yourapp.com/signout"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "introspection_endpoint_auth_method": "none",
+  "revocation_endpoint_auth_method": "none",
+  "client_name": "My Awesome App",
+  "client_label": "login",
+  "redirect_uris": ["https://yourapp.com/signin"],
+  "client_skip_consent": false,
+  "client_optional_skip_logout_prompt": false,
+  "associated_product": "your-product-id-from-step-2",
+  "register_url": "https://yourapp.com/register",
+  "tos_url": "https://yourapp.com/termsofservice",
+  "policy_url": "https://yourapp.com/privacypolicy",
+  "client_federation_options": [
+    "oidc.google.google_standard",
+    "oauth2.linkedin.linkedin_test"
+  ],
+  "client_allow_org_federation": false
+}
+
+```
+
+4. Direct your users to Login - https://YOURUEUATHDOMAIN.com/{group}/auth?client_id=client_id_from_step_3&response_type=code&redirect_uri=https://yourapp.com/signin&scope=openid email&state=abc123&resource=https://YOURAPPAPI.com&nonce=123abc
+5. Configure your app with an OIDC client to interpret the incoming tokens and validate the resource (audience)
+
+## Social Login Configuration PATCH Requests
