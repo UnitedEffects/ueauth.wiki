@@ -112,7 +112,7 @@ Before enabling Privakey on the Auth Group, you must [register for a cloud accou
 
 You can read about the [callback endpoint here](https://qa.ueauth.io/api#operation/mfaCallback).
 
-Upon configuring your account, you will also be provided with a Client Id and Secret that allows for credentialed requests to your App Space. You will need them when conifiguring your Auth Group.
+Upon configuring your account, you will also be provided with a Client Id and Secret that allows for credentialed requests to your App Space. You will need them when configuring your Auth Group.
 
 Next, make the below PATCH request to configure your Auth Group.
 
@@ -189,7 +189,7 @@ The MFA Recovery Wizard is a central experience built into UE Auth that follows 
 
 #### API Centric
 
-In order to facilitate opt-in to MFA for a user through a different experience, you will need to implement something similar to the flow above using the MFA API. This includes generateing a STATE value that is represented throughout the flow, something UE Auth does automatically in the Wizard. In the flow diagram image, those steps that are colored <span sytle="color: blue">BLUE</span> must be handled in whatever UX you design. They are lettered so as to allow references below:
+In order to facilitate opt-in to MFA for a user through a different experience, you will need to implement something similar to the flow above using the MFA API. This includes generating a STATE value that is represented throughout the flow, something UE Auth does automatically in the Wizard. In the flow diagram image, those steps that are colored <span style="color: blue">BLUE</span> must be handled in whatever UX you design. They are lettered so as to allow references below:
 
 * **A** - Basic Auth username and password to [POST /api/{group}/instructions](https://qa.ueauth.io/api#operation/mfaInstructions)
 ```javascript
@@ -209,14 +209,14 @@ In order to facilitate opt-in to MFA for a user through a different experience, 
 * **B** - You must ask the user how they will identify themselves because this flow will destroy an existing MFA binding. Alternatively, you could enforce a single approach such as email for all interactions.
 * **C** - Bearer with previously gained token to [POST /api/{group}/safe-recover](https://qa.ueauth.io/api#operation/mfaSafeRecovery)
 ```javascript
-// Reqeust assuming user picked device:
+// Request assuming user picked device:
 {
 	"selection":"device",
 	"state":"YOUR_GENERATED_STRING_REPRESENTING_A_UNIQUE_VALUE_SPECIFIC_TO_THIS_INTERACTION"
 }
 ```
 ```javascript
-// Resposne assuming provider is privakey
+// Response assuming provider is privakey
 {
 	"selection":"device",
 	"id":"provider key returned",
@@ -268,7 +268,7 @@ Implementing a new provider can be done in 4 steps.
 
 ### 1. Provider Challenge Interface
 
-First you must create the interface of the provider itself. Create a directory under ./src/api/plugins/challenge named after your provider. Then create a javascript file under that directory called "interface.js". Using the code below as a template to populate "interface.js", ensure all of the methods described are represented and define the functionality necassary.
+First you must create the interface of the provider itself. Create a directory under ./src/api/plugins/challenge named after your provider. Then create a javascript file under that directory called "interface.js". Using the code below as a template to populate "interface.js", ensure all of the methods described are represented and define the functionality necessary.
 
 ```javascript
 // Store me at ./src/api/plugins/challenge/YOURPROVIDERNAME/interface.js
@@ -313,7 +313,7 @@ const APP_LINKS = {
 };
 
 /**
- * If so, you can just ignore it. Its there if you need it.
+ * If so, you can just ignore it. It's there if you need it.
  * @type {{
  * bindInstructions(*, *): Promise<{instructions: string[], qrCode: string}>,
  * validateRequest(*, *): AxiosPromise<*>, devices(*, *, *): Promise<*[]>,
@@ -358,7 +358,7 @@ const api = {
          * Finally, you must ensure that you have a selection from the user
          * that you can map to a "state" = "approved" or "denied
          *
-         * These are just examples as your data object may look diferent
+         * These are just examples as your data object may look different
          */
         if(!data.id) throw Boom.badRequest('No ID is provided');
         if(!data.uid) throw Boom.badRequest('Need the UID');
@@ -489,7 +489,7 @@ const api = {
         return axios(options);
     },
     /**
-     * This should return every device registerd to the user
+     * This should return every device registered to the user
      * @param provider
      * @param authGroup
      * @param account
@@ -579,4 +579,4 @@ Lastly, you'll need to make it possible to choose this provider as a global opti
 
 #### 4. Test and Pull Request
 
-Once you have implemented the changes, please include any additional unit tests necassary and submit a pull request.
+Once you have implemented the changes, please include any additional unit tests necessary and submit a pull request.
