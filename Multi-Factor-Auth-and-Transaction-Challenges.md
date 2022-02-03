@@ -10,6 +10,7 @@
 * [Notification Plugin](https://github.com/UnitedEffects/ueauth/wiki/Notification-Plugin)
 * [Permissions & Access Claims](https://github.com/UnitedEffects/ueauth/wiki/UE-Auth-Permissions)
 * [MFA & Transaction Challenges](https://github.com/UnitedEffects/ueauth/wiki/Multi-Factor-Auth-and-Transaction-Challenges)
+* [Federated SSO](https://github.com/UnitedEffects/ueauth/wiki/Federated-SSO)
 * [FAQ & Tips](https://github.com/UnitedEffects/ueauth/wiki/FAQ-and-Tips)
 
 UE Auth uses the plugin system to enable MFA via transaction challenges. The code allows for multiple providers to be added over time as long as they respect the interface. Currently, there are two possible providers:
