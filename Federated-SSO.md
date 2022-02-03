@@ -146,10 +146,10 @@ While the AuthGroup can configure multiple options to use on Products, an Organi
 
 #### Other Org Options
 
-* ssoLimit - When true, this would actually remove all Auth Group configured SSO options except for the Organization one. Client must be configured to allow this.
-* ssoAddAccountToOrg - When true, if the Organization SSO is used for login (AND ONLY IF THAT SSO IS USED), that Account is added to the Organization for access, though no permissions (domains and roles) are applied. It is highly recommended that you do not set this to true unless you've also enabled "restrictEmailDomains" with a list of "emailDomains".
-* restrictEmailDomains - When true, this will force a check on the Accout email address if the Organization SSO options is used
-* emailDomains - An array of possible email domains that are allowed (e.g. "example.com")
+* **ssoLimit** - When true, this would actually remove all Auth Group configured SSO options except for the Organization one. Client must be configured to allow this.
+* **ssoAddAccountToOrg** - When true, if the Organization SSO is used for login (AND ONLY IF THAT SSO IS USED), that Account is added to the Organization for access, though no permissions (domains and roles) are applied. **It is highly recommended that you do not set this to true unless you've also enabled "restrictEmailDomains" with a list of "emailDomains".**
+* **restrictEmailDomains** - When true, this will force a check on the Accout email address if the Organization SSO options is used
+* **emailDomains** - An array of possible email domains that are allowed (e.g. "example.com")
 
 
 ### Redirect URIs
