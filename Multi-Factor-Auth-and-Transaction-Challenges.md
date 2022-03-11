@@ -251,7 +251,7 @@ In order to facilitate opt-in to MFA for a user through a different experience, 
 
 If you have selected to enforce MFA for the Auth Group, optional onboarding is not necassary. The login screen will recognize that user has not enrolled and move them into a similar flow as above to provide the user with appropriate instructions. At this point the login screen will provide a button to go back and login now that MFA has been enabled. Everything from that point is behind the scenes in terms of managing the actual MFA challenge and login; however, here is the flow for reference:
 
-![Login Interaction Diagram](https://info.unitedeffects.com/docs/loginflow.png)
+![Login Interaction Diagram](https://unitedeffects.com/docs/loginflow.png)
 
 * **A**: On this step, its worth noting that UE Auth will attempt to validate the incoming callback to ensure it is valid. Once validated, the record is persisted within the UE Auth database for a period of 10 minutes (TTL).
 * **B**: While waiting for the approval, the login screen is polling the [MFA Challenge API - GET /api/{group}/mfa/{providerKey}/account/{accountId}/interaction/{uid}/status](https://qa.ueauth.io/api#operation/mfaStatus).
@@ -263,7 +263,7 @@ If you have selected to enforce MFA for the Auth Group, optional onboarding is n
 
 You may want to contribute a new provider through a Pull Request. Here is where in the code you can find the various providers.
 
-![Snapshot of UE Auth code showing where providers for MFA are defined](https://info.unitedeffects.com/docs/CodeView.png)
+![Snapshot of UE Auth code showing where providers for MFA are defined](https://unitedeffects.com/docs/CodeView.png)
 
 Implementing a new provider can be done in 4 steps.
 
