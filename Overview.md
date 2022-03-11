@@ -42,11 +42,11 @@
 
 # Object Relationships
 
-![Object Relationship Diagram](https://info.unitedeffects.com/docs/object-relationships.jpeg)
+![Object Relationship Diagram](https://unitedeffects.com/docs/object-relationships.jpeg)
 
 ## Example
 
-![Example of Object Relationships in Practice](https://info.unitedeffects.com/docs/access-relationships-example.jpeg)
+![Example of Object Relationships in Practice](https://unitedeffects.com/docs/access-relationships-example.jpeg)
 
 From the example, we can see that User C is actually the Sage Industries AuthGroup Administrator. We can see that Sage Industries has a customer setup as an Organization and that User D is the Organization Administrator for that customer, allowing User D to manage their own users. User D will have created another Domain under their customer Organization called "North American Domain" and provided access to User B, effectively giving User B access to Products B and C (presumably licensed to the customer). Finally, we see User A as a member of the AuthGroup but not associated to any of the Organizations. As a member, User A can only access a Product designed for B2C style access, Product D. Any member of this AuthGroup can access Product D and it is up to Product D itself to distinguish any additional access patterns internally.
 
