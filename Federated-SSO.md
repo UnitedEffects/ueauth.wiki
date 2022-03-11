@@ -24,7 +24,7 @@ UE Auth allows the configuration and usage of federated authorization both globa
 
 The easiest way to explain the implementation is to start with a series of use cases from which you can infer other possible configurations. To help, the following diagram explains some of the interactions and object relationships.
 
-![Diagram Depicting Federation in UE Auth](https://info.unitedeffects.com/docs/ssorelations.png)
+![Diagram Depicting Federation in UE Auth](https://unitedeffects.com/docs/ssorelations.png)
 
 ### Auth Groups
 
